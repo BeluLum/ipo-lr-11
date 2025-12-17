@@ -1,0 +1,30 @@
+body {  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 50px;
+    background-color: #2F4F4F;
+    color: #C0C0C0;
+    font-family: "Roboto", sans-serif;
+  }
+
+table {
+  width: 650px;
+  border-top: 7px solid rgb(192, 192, 192);
+  border-collapse: collapse;
+  text-align: center;
+  margin-bottom: 20px;
+  border: 1px solid #A9A9A9;
+}
+
+td {
+  text-align: left;
+	padding: 10px;
+	border: 3px solid rgb(192, 192, 192);
+}
+ th {
+  text-align: center;
+  padding: 10px;
+	border: 3px solid rgb(192, 192, 192);
+ }

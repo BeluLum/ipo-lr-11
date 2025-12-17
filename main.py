@@ -1,5 +1,6 @@
 import requests
 from bs4 import BeautifulSoup, Tag
+import json
 
 r = requests.get('https://github.com/trending')
 
@@ -23,5 +24,9 @@ for box_row in main_container.children:
 
         repos.append({"name": repo_name, "stars_count": stars_str.split()[0]})
 
+for single_info in repos:
+    print(f'Название репозитория: {single_info["name"]}; Колличество звезд: {single_info["stars_count"]}')
 
-print(repos)
+with open('data.json', 'w') as file:
+    file.write(json.dumps(repos))
+
