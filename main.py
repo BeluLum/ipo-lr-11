@@ -1,7 +1,7 @@
 import requests
 from bs4 import BeautifulSoup, Tag
 import json
-
+from flask import Flask, render_template
 r = requests.get('https://github.com/trending')
 
 
@@ -30,3 +30,10 @@ for single_info in repos:
 with open('data.json', 'w') as file:
     file.write(json.dumps(repos))
 
+html_doc = ('<!doctype html><html><head><link rel="stylesheet" href="./style.css"><meta charset="utf-8" /><title>popular repositories </title></head><body><table><tr><th> Name: </th><th> Stars: </th></tr></thead>')
+
+with open('repos_table.html', 'w') as file:
+    file.write(html_doc)
+    for repo in repos:
+        file.write(f'<tr><td> {repo["name"]} </td><td> {repo["stars_count"]} </td></tr>')
+    file.write("</table></body></html>")
